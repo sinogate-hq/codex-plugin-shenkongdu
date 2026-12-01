@@ -17,13 +17,17 @@
 
 ### 2. 配置本机环境变量 `SHENKONGDU_API_KEY`
 
-- **Windows（PowerShell / 命令提示符）**：
-  ```powershell
+- **Windows**：按 `Win + R`，输入 `cmd` 回车，在打开的窗口里粘贴运行：
+  ```bat
   setx SHENKONGDU_API_KEY "skd-your-key"
   ```
-- **macOS / Linux（`~/.zshrc` 或 `~/.bashrc`）**：
+- **macOS**：按 `Command + 空格`，搜索 `终端`（Terminal）回车，粘贴运行：
   ```bash
   echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.zshrc && source ~/.zshrc
+  ```
+- **Linux**：打开终端粘贴运行（zsh 用户改为 `~/.zshrc`）：
+  ```bash
+  echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.bashrc && source ~/.bashrc
   ```
 
 设置完成后**重启 Codex**，使新环境变量生效（切勿把密钥粘贴到聊天框或提交进代码仓库）。

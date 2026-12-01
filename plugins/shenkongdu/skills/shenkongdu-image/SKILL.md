@@ -46,9 +46,10 @@ The video Skill and this Skill share the same `shenkongdu` MCP server, provided 
 - First check whether `SHENKONGDU_API_KEY` exists in the user's system environment (Windows user/machine env var, or macOS/Linux shell profile) without displaying its value.
 - If `SHENKONGDU_API_KEY` is missing, give the user a concise, copy-pasteable 3-step guide (showing only the command for their OS):
   1. Get a key at `https://shenkongdu.com/app/keys` (starts with `skd-`).
-  2. Run locally in a terminal (never paste the key into chat):
-     - Windows (PowerShell / Command Prompt): `setx SHENKONGDU_API_KEY "skd-your-key"`
-     - macOS / Linux: `echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.zshrc && source ~/.zshrc` (use `~/.bashrc` for bash)
+  2. Open a local terminal and run the command (never paste the key into chat):
+     - Windows: press `Win + R`, type `cmd`, press Enter, then paste and run: `setx SHENKONGDU_API_KEY "skd-your-key"`
+     - macOS: press `Command + Space`, search `Terminal`, press Enter, then paste and run: `echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.zshrc && source ~/.zshrc`
+     - Linux: open Terminal and run: `echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.bashrc && source ~/.bashrc` (use `~/.zshrc` for zsh)
   3. Fully quit and restart Codex, then open a new conversation and continue.
 - If the key is already set in the system environment but absent from the current Codex process, ask the user to fully restart Codex once.
 - If the key is present in the process and tools are still missing, verify that `https://shenkongdu.com/mcp` responds and exposes `sinogate_generate_image` and `sinogate_edit_image` before blaming a stale conversation.

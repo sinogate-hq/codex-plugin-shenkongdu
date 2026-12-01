@@ -20,9 +20,10 @@ If the `sinogate_*` tools are missing when the user asks for a 深空渡 video:
 
 - Check whether `SHENKONGDU_API_KEY` exists in the user's system environment (Windows user/machine environment variable, or macOS/Linux shell profile), without displaying its value. If it is missing, give the user a concise, copy-pasteable 3-step guide (showing only the command for their OS):
   1. Get a key at `https://shenkongdu.com/app/keys` (starts with `skd-`).
-  2. Run locally in a terminal (never paste the key into chat):
-     - Windows (PowerShell / Command Prompt): `setx SHENKONGDU_API_KEY "skd-your-key"`
-     - macOS / Linux: `echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.zshrc && source ~/.zshrc` (use `~/.bashrc` for bash)
+  2. Open a local terminal and run the command (never paste the key into chat):
+     - Windows: press `Win + R`, type `cmd`, press Enter, then paste and run: `setx SHENKONGDU_API_KEY "skd-your-key"`
+     - macOS: press `Command + Space`, search `Terminal`, press Enter, then paste and run: `echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.zshrc && source ~/.zshrc`
+     - Linux: open Terminal and run: `echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.bashrc && source ~/.bashrc` (use `~/.zshrc` for zsh)
   3. Fully quit and restart Codex, then open a new conversation and continue.
   If a key appears in chat or an image, treat it as exposed: advise revoking it at `https://shenkongdu.com/app/keys` and creating a replacement locally.
 - If the key is set in the system environment but absent from the current Codex process, ask the user to fully restart Codex once. Do not claim the MCP is ready until `sinogate_*` tools are available; then continue the user's request without making them repeat it.
