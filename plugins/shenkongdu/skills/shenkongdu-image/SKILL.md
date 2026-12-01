@@ -41,4 +41,15 @@ At the start of each image task, before model discovery or generation, confirm t
 
 ## First-use setup and recovery
 
-The video Skill and this Skill share the same `shenkongdu` MCP server, provided by this plugin. Do not add a second server. If image tools are missing, first verify that the server actually responds and exposes `sinogate_generate_image` and `sinogate_edit_image`; an installed plugin alone is not proof. Confirm that the `SHENKONGDU_API_KEY` environment variable exists in the user's system environment (Windows user/machine env var, or macOS/Linux shell profile) without displaying its value, and that Codex has been restarted since it was set. Do not ask the user to paste a key into chat. If a key appears in chat or an image, treat it as exposed and advise revoking it and creating a replacement. Enter any replacement key locally, never in chat.
+The video Skill and this Skill share the same `shenkongdu` MCP server, provided by this plugin. Do not add a second server. If image tools are missing:
+
+- First check whether `SHENKONGDU_API_KEY` exists in the user's system environment (Windows user/machine env var, or macOS/Linux shell profile) without displaying its value.
+- If `SHENKONGDU_API_KEY` is missing, give the user a concise, copy-pasteable 3-step guide (showing only the command for their OS):
+  1. Get a key at `https://shenkongdu.com/app/keys` (starts with `skd-`).
+  2. Run locally in a terminal (never paste the key into chat):
+     - Windows (PowerShell / Command Prompt): `setx SHENKONGDU_API_KEY "skd-your-key"`
+     - macOS / Linux: `echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.zshrc && source ~/.zshrc` (use `~/.bashrc` for bash)
+  3. Fully quit and restart Codex, then open a new conversation and continue.
+- If the key is already set in the system environment but absent from the current Codex process, ask the user to fully restart Codex once.
+- If the key is present in the process and tools are still missing, verify that `https://shenkongdu.com/mcp` responds and exposes `sinogate_generate_image` and `sinogate_edit_image` before blaming a stale conversation.
+- Never ask the user to paste an API key into chat. If a key appears in chat or an image, treat it as exposed: advise revoking it at `https://shenkongdu.com/app/keys` and creating a replacement locally.
