@@ -47,7 +47,7 @@ The video Skill and this Skill share the same `shenkongdu` MCP server, provided 
 - First check whether `SHENKONGDU_API_KEY` exists in the user's system environment (Windows user/machine env var, or macOS/Linux shell profile) without displaying its value.
 - If `SHENKONGDU_API_KEY` is missing, give the user a concise, copy-pasteable 3-step guide (showing only the command for their OS):
   1. Get a key at `https://shenkongdu.com/app/keys` (starts with `skd-`).
-  2. Open a local terminal and run the command (never paste the key into chat):
+  2. Open a local terminal and run the command (never paste the key into chat; always include the exact shortcut to open the terminal—do not omit it):
      - Windows: press `Win + R`, type `cmd`, press Enter, then paste and run: `setx SHENKONGDU_API_KEY "skd-your-key"`
      - macOS: press `Command + Space`, search `Terminal`, press Enter, then paste and run: `echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.zshrc && source ~/.zshrc`
      - Linux: open Terminal and run: `echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.bashrc && source ~/.bashrc` (use `~/.zshrc` for zsh)
