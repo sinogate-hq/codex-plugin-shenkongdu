@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "name": "shenkongdu",
+  "description": "深空渡国内站：通过远程 MCP 生成和编辑图片、生成视频（字节 Seed 系列模型）。",
+  "author": {
+    "name": "Shenkongdu"
+  },
+  "license": "Proprietary",
+  "mcpServers": "./.mcp.json"
+}

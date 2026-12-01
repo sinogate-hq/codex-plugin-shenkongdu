@@ -1,0 +1,20 @@
+{
+  "name": "shenkongdu",
+  "interface": {
+    "displayName": "深空渡"
+  },
+  "plugins": [
+    {
+      "name": "shenkongdu",
+      "source": {
+        "source": "local",
+        "path": "./plugins/shenkongdu"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
