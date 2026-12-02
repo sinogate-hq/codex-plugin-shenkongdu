@@ -1,8 +1,7 @@
 {
   "mcpServers": {
     "shenkongdu": {
-      "url": "https://shenkongdu.com/mcp",
-      "bearer_token_env_var": "SHENKONGDU_API_KEY"
+      "url": "https://shenkongdu.com/mcp"
     }
   }
 }
