@@ -1,10 +1,26 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "shenkongdu",
-  "description": "深空渡国内站：通过远程 MCP 生成与编辑图片、生成与编辑视频（官方直连多模型，人民币计费，模型与默认推荐实时同步）。",
+  "description": "深空渡国内站：通过远程 MCP 生成与编辑图片、生成与编辑视频、对话与多模型对比（官方直连多模型，人民币计费，模型与默认推荐实时同步）。",
   "author": {
     "name": "Shenkongdu"
   },
   "license": "Proprietary",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "深空渡",
+    "shortDescription": "AI 对话、生图修图、生视频改视频",
+    "logo": "./assets/shenkongdu-icon.png",
+    "composerIcon": "./assets/shenkongdu-icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "深空渡",
+        "shortDescription": "AI 对话、生图修图、生视频改视频",
+        "logo": "./assets/shenkongdu-icon.png",
+        "composerIcon": "./assets/shenkongdu-icon.png"
+      }
+    }
+  }
 }
