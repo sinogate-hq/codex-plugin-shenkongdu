@@ -1,27 +1,39 @@
 # 深空渡 Codex 插件（`shenkongdu`）
 
-通过深空渡国内站远程 Streamable HTTP MCP（`https://shenkongdu.com/mcp`），在 Codex 中一键调用**图片生成 / 编辑**与**视频生成**能力（支持字节 Seedream / Seedance、通义万相 Wan 等官方直连模型）。无需本地安装 Node.js 或 `npx`。
+通过深空渡国内站远程 Streamable HTTP MCP（`https://shenkongdu.com/mcp`），在 Codex 中一键调用**图片生成 / 编辑**与**视频生成 / 编辑**能力（官方直连多模型，人民币计费，模型目录与默认推荐由服务端实时同步）。无需本地安装 Node.js 或 `npx`。
 
 ## 包含内容
 
-- **远程 MCP 配置**：`plugins/shenkongdu/.mcp.json`（连接 `https://shenkongdu.com/mcp`，通过环境变量 `SHENKONGDU_API_KEY` 进行 Bearer 鉴权）
+- **远程 MCP 配置**：`plugins/shenkongdu/.mcp.json`（连接 `https://shenkongdu.com/mcp`，通过本机环境变量 `SHENKONGDU_API_KEY` 鉴权）
 - **生图 / 修图 Skill**：`plugins/shenkongdu/skills/shenkongdu-image/SKILL.md`
-  - 默认推荐 Seedream 5.5，支持按模型目录声明的 `2K` / `4K` 规格生成、参考图编辑（base64 data URL 或公网 HTTPS URL）与自动落盘预览
-- **视频生成 Skill**：`plugins/shenkongdu/skills/shenkongdu-video/SKILL.md`
-  - 默认推荐 Seedance 2.0（默认开启同步音频），支持文生视频 / 图生视频（base64 data URL ≤ 20 MB 或公网 HTTPS URL）、自动轮询与下载保存
+  - 实时拉取可用图像模型、规格、线路与人民币报价；支持文生图与参考图编辑（自动复用对话内 HTTPS URL 或压缩本地大图），自动落盘并内联预览
+- **视频生成 / 编辑 Skill**：`plugins/shenkongdu/skills/shenkongdu-video/SKILL.md`
+  - 实时拉取可用视频模型、时长/分辨率/比例、音频与参考视频能力；支持文生视频、图生视频、基于原视频的二次编辑（`reference_videos`），自动轮询与下载保存
+- **Windows 弹窗录 Key 脚本**：`scripts/windows-key-entry.ps1`（密码遮罩输入，避免密钥留在聊天或命令历史里）
 
-## 安装与配置
+## 快速开始（3 步）
 
-### 1. 获取 API Key
-在深空渡控制台 [API Keys](https://shenkongdu.com/app/keys) 创建密钥（`skd-...`）。
+### 1. 在 Codex 中添加并安装插件
 
-### 2. 配置本机环境变量 `SHENKONGDU_API_KEY`
+在 Codex 插件页添加本仓库为 Marketplace，或通过 Codex CLI 执行：
 
-- **Windows**：按 `Win + R`，输入 `cmd` 回车，在打开的窗口里粘贴运行：
+```bash
+codex plugin marketplace add sinogate-hq/codex-plugin-shenkongdu
+```
+
+然后在插件列表里安装并启用 **`shenkongdu`**。
+
+### 2. 获取 API Key
+
+前往深空渡控制台 [API Keys](https://shenkongdu.com/app/keys) 创建密钥（以 `skd-` 开头）。
+
+### 3. 配置本机环境变量 `SHENKONGDU_API_KEY`
+
+- **Windows（推荐弹窗录入）**：直接对 Codex 说「用深空渡画一张图」，若未检测到密钥，Codex 会给出一条不含密钥的 `Win + R` 命令，回车弹出密码框粘贴保存即可；或手动按 `Win + R` → 输入 `cmd` 回车 → 运行：
   ```bat
   setx SHENKONGDU_API_KEY "skd-your-key"
   ```
-- **macOS**：按 `Command + 空格`，搜索 `终端`（Terminal）回车，粘贴运行：
+- **macOS**：按 `Command + 空格`，搜索 `Terminal` 回车，粘贴运行：
   ```bash
   echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.zshrc && source ~/.zshrc
   ```
@@ -30,13 +42,11 @@
   echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.bashrc && source ~/.bashrc
   ```
 
-设置完成后**重启 Codex**，使新环境变量生效（切勿把密钥粘贴到聊天框或提交进代码仓库）。
-
-### 3. 在 Codex 中启用插件
-将本仓库作为本地插件市场（`.agents/plugins/marketplace.json`）加载，安装 `shenkongdu` 插件即可使用。
+配置完成后**完全退出并重启 Codex**，开一个新对话即可开始使用（切勿把密钥粘贴到聊天框或提交进代码仓库）。
 
 ## 使用示例
 
-- 生图：`用深空渡帮我生成一张 2K 的国风山水画`
-- 修图：附上本地图片并说 `用深空渡把这张图的背景换成夜景`
-- 视频：`用深空渡生成一段 5 秒的赛博朋克雨夜航拍视频`
+- **文生图**：`用深空渡帮我画一条腾云驾雾的中国龙`
+- **改图**：紧接着说 `把龙头换成中国红`（或附上本地图片要求修改）
+- **文生视频**：`用深空渡生成一段 5 秒竖屏赛博朋克雨夜视频`
+- **改视频**：紧接着说 `保持动作和运镜不变，把衣服换成红色`

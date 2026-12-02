@@ -1,7 +1,7 @@
 {
-  "version": "0.1.0",
+  "version": "1.0.0",
   "name": "shenkongdu",
-  "description": "深空渡国内站：通过远程 MCP 生成和编辑图片、生成视频（字节 Seed 系列模型）。",
+  "description": "深空渡国内站：通过远程 MCP 生成与编辑图片、生成与编辑视频（官方直连多模型，人民币计费，模型与默认推荐实时同步）。",
   "author": {
     "name": "Shenkongdu"
   },
