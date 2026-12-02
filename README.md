@@ -13,15 +13,17 @@
 
 ## 快速开始（3 步）
 
-### 1. 在 Codex 中添加并安装插件
+### 1. 在 Codex 中添加插件市场并安装插件
 
-在 Codex 插件页添加本仓库为 Marketplace，或通过 Codex CLI 执行：
+**添加插件市场**：在 Codex 插件页添加本仓库为 Marketplace，或通过 Codex CLI 执行：
 
 ```bash
 codex plugin marketplace add sinogate-hq/codex-plugin-shenkongdu
 ```
 
-然后在插件列表里安装并启用 **`shenkongdu`**。
+**这一步只是把市场添加进来，还没有安装插件。**
+
+**安装并启用 `shenkongdu`**：在插件目录里找到 **`shenkongdu`**，点击安装并启用。
 
 ### 2. 获取 API Key
 
@@ -29,7 +31,8 @@ codex plugin marketplace add sinogate-hq/codex-plugin-shenkongdu
 
 ### 3. 配置本机环境变量 `SHENKONGDU_API_KEY`
 
-- **Windows（推荐弹窗录入）**：直接对 Codex 说「用深空渡画一张图」，若未检测到密钥，Codex 会给出一条不含密钥的 `Win + R` 命令，回车弹出密码框粘贴保存即可；或手动按 `Win + R` → 输入 `cmd` 回车 → 运行：
+- **Windows（推荐弹窗录入）**：直接对 Codex 说「用深空渡画一张图」，若未检测到密钥，Codex 会给出一条不含密钥的命令。请先按 `Win + R` 打开「运行」窗口，粘贴 Codex 给出的命令并回车，才会弹出密码框，粘贴 Key 保存即可。**只按 `Win + R` 本身不会出现密码框。**
+  手动方式：按 `Win + R` → 输入 `cmd` 回车 → 在打开的窗口里运行：
   ```bat
   setx SHENKONGDU_API_KEY "skd-your-key"
   ```
