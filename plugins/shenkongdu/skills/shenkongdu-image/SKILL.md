@@ -5,7 +5,7 @@ description: Generate or edit images using 深空渡's domestic image API throug
 
 # 深空渡 image generation
 
-Use the `shenkongdu` MCP server (remote endpoint `https://shenkongdu.com/mcp`, authenticated with `SHENKONGDU_API_KEY`). This Skill must use only the 深空渡 domestic endpoint. Do not switch to the SinoGate overseas service. For first-use setup, see the "First-use setup and recovery" section below.
+Use the `shenkongdu` MCP server (remote endpoint `https://shenkongdu.com/mcp`, authenticated via OAuth 2.1 + PKCE). This Skill must use only the 深空渡 domestic endpoint. Do not switch to the SinoGate overseas service. For first-use setup, see the "First-use setup and recovery" section below.
 
 ## Check the MCP connection first
 
@@ -42,18 +42,10 @@ At the start of each image task, before model discovery or generation, confirm t
 
 ## First-use setup and recovery
 
-The video Skill and this Skill share the same `shenkongdu` MCP server, provided by this plugin. Do not add a second server. If image tools are missing:
+The video Skill and this Skill share the same `shenkongdu` MCP server, provided by this plugin. Do not add a second server. If image tools are missing or unauthorized:
 
-- First check whether `SHENKONGDU_API_KEY` exists in the user's system environment (Windows user/machine env var, or macOS/Linux shell profile) without displaying its value.
-- If `SHENKONGDU_API_KEY` is missing, give the user a concise, copy-pasteable 3-step guide (showing only the steps for their OS):
-  1. Get a key at `https://shenkongdu.com/app/keys` (starts with `skd-`).
-  2. Save the key locally (never paste the key into chat; always include the exact shortcut—do not omit it):
-     - **Windows (preferred — masked popup, no key in command history)**: resolve `scripts/windows-key-entry.ps1` from this Skill's directory to an absolute path, and tell the user to press `Win + R`, paste and run:
-       `powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File "<absolute path to scripts/windows-key-entry.ps1>"`
-       Then paste the key into the masked popup and click **保存**. (Do NOT launch this script from Codex's sandboxed shell—sandboxed processes may be denied writing Windows user environment variables.) If the popup fails, fall back to `Win + R` → `cmd` → `setx SHENKONGDU_API_KEY "skd-your-key"`.
-     - **macOS**: press `Command + Space`, search `Terminal`, press Enter, then paste and run: `echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.zshrc && source ~/.zshrc`
-     - **Linux**: open Terminal and run: `echo 'export SHENKONGDU_API_KEY="skd-your-key"' >> ~/.bashrc && source ~/.bashrc` (use `~/.zshrc` for zsh)
-  3. Fully quit and restart Codex, then open a new conversation and continue without making the user repeat their request.
-- If the key is already set in the system environment but absent from the current Codex process, ask the user to fully restart Codex once.
-- If the key is present in the process and tools are still missing, verify that `https://shenkongdu.com/mcp` responds and exposes `sinogate_generate_image` and `sinogate_edit_image` before blaming a stale conversation.
-- Never ask the user to paste an API key into chat. If a key appears in chat or an image, treat it as exposed: advise revoking it at `https://shenkongdu.com/app/keys` and creating a replacement locally.
+- Ask the user to confirm the `shenkongdu` plugin is enabled in Codex Settings → Plugins / MCP, and trigger the built-in browser **OAuth 2.1 sign-in** for `https://shenkongdu.com/mcp` (sign in to 深空渡 and click **允许授权**). No manual API key or environment variable is required.
+- After authorization succeeds, if the current conversation still does not expose `sinogate_*` tools, ask the user to open a new Codex conversation (or reconnect the MCP server) and continue without making them repeat their request.
+- If tools are still missing after OAuth sign-in, verify that `https://shenkongdu.com/mcp` is reachable and exposes `sinogate_generate_image` and `sinogate_edit_image` before blaming a stale conversation.
+- Users can review or revoke Codex's OAuth grant at any time in `https://shenkongdu.com/app/keys` (`MCP OAuth: Codex`).
+- Never ask the user to paste an API key or OAuth token into chat. If a key or token appears in chat or an image, treat it as exposed: advise revoking it immediately at `https://shenkongdu.com/app/keys`.
