@@ -1,15 +1,27 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "shenkongdu",
   "description": "深空渡国内站：通过远程 MCP 生成与编辑图片、生成与编辑视频、对话与多模型对比（官方直连多模型，人民币计费，模型与默认推荐实时同步）。",
   "author": {
-    "name": "Shenkongdu"
+    "name": "Shenkongdu",
+    "url": "https://shenkongdu.com"
   },
+  "homepage": "https://shenkongdu.com",
+  "repository": "https://github.com/sinogate-hq/codex-plugin-shenkongdu",
   "license": "Proprietary",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "深空渡",
     "shortDescription": "AI 对话、生图修图、生视频改视频",
+    "developerName": "深空渡",
+    "category": "Productivity",
+    "websiteURL": "https://shenkongdu.com",
+    "privacyPolicyURL": "https://shenkongdu.com/docs/legal/privacy",
+    "termsOfServiceURL": "https://shenkongdu.com/docs/legal/terms",
+    "defaultPrompt": [
+      "用深空渡帮我画一张 2K 赛博朋克雨夜插画",
+      "用深空渡生成一段 5 秒竖屏水墨山水视频"
+    ],
     "logo": "./assets/shenkongdu-icon.png",
     "composerIcon": "./assets/shenkongdu-icon.png"
   },
@@ -18,6 +30,11 @@
       "interface": {
         "displayName": "深空渡",
         "shortDescription": "AI 对话、生图修图、生视频改视频",
+        "developerName": "深空渡",
+        "category": "Productivity",
+        "websiteURL": "https://shenkongdu.com",
+        "privacyPolicyURL": "https://shenkongdu.com/docs/legal/privacy",
+        "termsOfServiceURL": "https://shenkongdu.com/docs/legal/terms",
         "logo": "./assets/shenkongdu-icon.png",
         "composerIcon": "./assets/shenkongdu-icon.png"
       }
